@@ -1,0 +1,12 @@
+globalrecon:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: globalrecon
+      password: globalrecon
+      port: 5432
+      dbname: globalrecon
+      schema: dbt_recon
+      threads: 4

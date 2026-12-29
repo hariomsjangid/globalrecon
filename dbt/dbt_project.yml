@@ -1,0 +1,13 @@
+name: globalrecon
+version: '1.0.0'
+config-version: 2
+profile: globalrecon
+model-paths: ["models"]
+models:
+  globalrecon:
+    staging:
+      +materialized: view
+    canonical:
+      +materialized: incremental
+    controls:
+      +materialized: table

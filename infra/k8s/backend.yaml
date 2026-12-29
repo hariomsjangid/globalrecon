@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: globalrecon-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: globalrecon-backend}
+  template:
+    metadata:
+      labels: {app: globalrecon-backend}
+    spec:
+      containers:
+        - name: backend
+          image: globalrecon/backend:latest
+          ports: [{containerPort: 8000}]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: globalrecon-secrets, key: database-url}
+          readinessProbe:
+            httpGet: {path: /api/v1/health, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: globalrecon-backend
+spec:
+  selector: {app: globalrecon-backend}
+  ports: [{port: 80, targetPort: 8000}]

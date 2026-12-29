@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: canonical_transaction_v1
+    columns:
+      - name: canonical_key
+        tests: [not_null, unique]
+      - name: tenant_id
+        tests: [not_null]
+      - name: amount
+        tests: [not_null]
+      - name: currency
+        tests: [not_null]

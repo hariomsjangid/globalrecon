@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: globalrecon-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: globalrecon-ui}
+  template:
+    metadata:
+      labels: {app: globalrecon-ui}
+    spec:
+      containers:
+        - name: ui
+          image: globalrecon/ui:latest
+          ports: [{containerPort: 80}]
